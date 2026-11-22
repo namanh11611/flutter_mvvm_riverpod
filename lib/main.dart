@@ -70,6 +70,7 @@ void main() async {
   runApp(
     ProviderScope(
       observers: [AppObserver()],
+      retry: (_, __) => null,
       child: EasyLocalization(
         supportedLocales: const [Locale('en'), Locale('vi')],
         path: 'assets/translations',

@@ -25,6 +25,7 @@ class AuthenticationViewModel extends _$AuthenticationViewModel {
     state = const AsyncValue.loading();
     final result =
         await AsyncValue.guard(() => _repository.signInWithMagicLink(email));
+    if (!ref.mounted) return;
 
     if (result is AsyncError) {
       state = AsyncError(result.error.toString(), StackTrace.current);
@@ -65,6 +66,7 @@ class AuthenticationViewModel extends _$AuthenticationViewModel {
   Future<void> signOut() async {
     state = const AsyncValue.loading();
     final result = await AsyncValue.guard(_repository.signOut);
+    if (!ref.mounted) return;
 
     if (result is AsyncError) {
       state = AsyncError(result.error.toString(), StackTrace.current);
@@ -75,6 +77,7 @@ class AuthenticationViewModel extends _$AuthenticationViewModel {
   }
 
   void handleResult(AsyncValue result) async {
+    if (!ref.mounted) return;
     debugPrint(
         '${Constants.tag} [AuthenticationViewModel.handleResult] result: $result');
     if (result is AsyncError) {
@@ -92,6 +95,7 @@ class AuthenticationViewModel extends _$AuthenticationViewModel {
 
     // TODO: fake data, remove this when connect to real auth
     final isExistAccount = await _repository.isExistAccount();
+    if (!ref.mounted) return;
     if (!isExistAccount) {
       _repository.setIsExistAccount(true);
     }

@@ -65,12 +65,14 @@ class ShortPeriodViewModel extends _$ShortPeriodViewModel {
       final purchaseResult = await Purchases.purchase(
           PurchaseParams.package(currentState.weeklyPackage!));
       await ref.read(profileViewModelProvider.notifier).refreshProfile();
+      if (!ref.mounted) return;
 
       state = AsyncData(currentState.copyWith(
         isPurchaseSuccessfully:
             purchaseResult.customerInfo.entitlements.active.isNotEmpty,
       ));
     } catch (error) {
+      if (!ref.mounted) rethrow;
       state =
           AsyncError(LocaleKeys.purchaseError.tr(), StackTrace.current);
       rethrow;
@@ -82,11 +84,13 @@ class ShortPeriodViewModel extends _$ShortPeriodViewModel {
     try {
       final customerInfo = await Purchases.restorePurchases();
       await ref.read(profileViewModelProvider.notifier).refreshProfile();
+      if (!ref.mounted) return;
 
       state = AsyncData(state.value!.copyWith(
         isRestoreSuccessfully: customerInfo.entitlements.active.isNotEmpty,
       ));
     } catch (error) {
+      if (!ref.mounted) rethrow;
       state = AsyncError(
           LocaleKeys.restorePurchasesError.tr(), StackTrace.current);
       rethrow;
