@@ -22,6 +22,8 @@ AuthenticationRepository authenticationRepository(Ref ref) {
 }
 
 class AuthenticationRepository {
+  static Future<void>? _googleSignInInit;
+
   const AuthenticationRepository();
 
   Future<void> signInWithMagicLink(String email) async {
@@ -90,19 +92,18 @@ class AuthenticationRepository {
         Constants.googleUserInfoScope,
       ];
 
-      final GoogleSignIn googleSignIn = GoogleSignIn(
+      final googleSignIn = GoogleSignIn.instance;
+      _googleSignInInit ??= googleSignIn.initialize(
         clientId: Env.googleClientId,
         serverClientId: Env.googleServerClientId,
-        scopes: scopes,
       );
-      final googleUser = await googleSignIn.signIn();
-      final googleAuth = await googleUser!.authentication;
-      final accessToken = googleAuth.accessToken;
-      final idToken = googleAuth.idToken;
-
-      if (accessToken == null) {
-        throw Exception(LocaleKeys.accessTokenNotFound.tr());
-      }
+      await _googleSignInInit;
+      final googleUser = await googleSignIn.authenticate(scopeHint: scopes);
+      final idToken = googleUser.authentication.idToken;
+      final authorization = await googleUser.authorizationClient
+              .authorizationForScopes(scopes) ??
+          await googleUser.authorizationClient.authorizeScopes(scopes);
+      final accessToken = authorization.accessToken;
 
       if (idToken == null) {
         throw Exception(LocaleKeys.idTokenNotFound.tr());
