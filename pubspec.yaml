@@ -59,14 +59,14 @@ dependencies:
   package_info_plus: ^9.0.0
   path: ^1.9.0
   path_provider: ^2.1.5
-  permission_handler: ^12.0.1
+  permission_handler: ^13.0.2
   persistent_bottom_nav_bar: ^6.2.1
   pinput: ^5.0.2
   purchases_flutter: ^10.19.1
   riverpod_annotation: ^4.0.8
   shared_preferences: ^2.5.3
   shimmer: ^3.0.0
-  sign_in_with_apple: ^7.0.1
+  sign_in_with_apple: ^8.2.0
   sqflite: ^2.4.2
   supabase_flutter: ^2.10.3
   url_launcher: ^6.3.2
@@ -91,7 +91,7 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
   config:
-    enable-swift-package-manager: false
+    enable-swift-package-manager: true
 
 
   # The following line ensures that the Material Icons font is
