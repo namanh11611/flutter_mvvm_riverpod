@@ -174,12 +174,12 @@ PODS:
   - PromisesObjC (2.4.0)
   - PromisesSwift (2.4.0):
     - PromisesObjC (= 2.4.0)
-  - purchases_flutter (9.9.2):
+  - purchases_flutter (10.19.2):
     - Flutter
-    - PurchasesHybridCommon (= 17.13.0)
-  - PurchasesHybridCommon (17.13.0):
-    - RevenueCat (= 5.46.0)
-  - RevenueCat (5.46.0)
+    - PurchasesHybridCommon (= 19.17.3)
+  - PurchasesHybridCommon (19.17.3):
+    - RevenueCat (= 5.99.0)
+  - RevenueCat (5.99.0)
   - shared_preferences_foundation (0.0.1):
     - Flutter
     - FlutterMacOS
@@ -288,7 +288,7 @@ SPEC CHECKSUMS:
   FirebaseInstallations: 6ef4a1c7eb2a61ee1f74727d7f6ce2e72acf1414
   FirebaseRemoteConfigInterop: 1c6135e8a094cc6368949f5faeeca7ee8948b8aa
   FirebaseSessions: 3f56f177d9e53a85021d16b31f9a111849d1dd8b
-  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   google_sign_in_ios: b48bb9af78576358a168361173155596c845f0b9
   GoogleAppMeasurement: 987769c4ca6b968f2479fbcc9fe3ce34af454b8e
   GoogleDataTransport: aae35b7ea0c09004c3797d53c8c41f66f219d6a7
@@ -304,9 +304,9 @@ SPEC CHECKSUMS:
   permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851
-  purchases_flutter: 8a9a4fc3b1b4b2a86dc08286ab579469caacc94a
-  PurchasesHybridCommon: f408c80577f9d1b7400acf7466846125496877b0
-  RevenueCat: 0423a85e1f2ef06f1002b18cae53fe856f60ea53
+  purchases_flutter: 19a487569503434760aea785c8381a3086b77bda
+  PurchasesHybridCommon: 3067daa90eac6550dc3aeb8fe8617aa51d70dcfc
+  RevenueCat: 8e91d216b71708bb2c97be0aa86f47bfdb450655
   shared_preferences_foundation: 9e1978ff2562383bd5676f64ec4e9aa8fa06a6f7
   sign_in_with_apple: c5dcc141574c8c54d5ac99dd2163c0c72ad22418
   sqflite_darwin: 20b2a3a3b70e43edae938624ce550a3cbf66a3d0
