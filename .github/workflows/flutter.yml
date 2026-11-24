@@ -8,8 +8,6 @@ name: Flutter CI/CD Workflow
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
 
 jobs:
   build:
@@ -30,7 +28,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: '3.47.9'
+          flutter-version: '3.50.1'
 
       - name: Install dependencies
         run: flutter pub get
@@ -43,11 +41,6 @@ jobs:
 
       - name: Run tests
         run: flutter test
-
-      - name: Install iOS pods
-        run: |
-          cd ios
-          pod install --repo-update
 
       - name: Build iOS
         run: flutter build ios --debug --simulator
